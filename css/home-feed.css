@@ -1,0 +1,61 @@
+/* Homepage only. Keep the theme's navigation, sidebar and article pages intact. */
+body { background: #f6f5f1; }
+#posts.home-feed .post-block {
+  padding: 24px 32px 14px;
+  background: #fffefa;
+  border: 1px solid #e6e2d9;
+  border-radius: 10px;
+  box-shadow: none;
+}
+#posts.home-feed > article + article .post-block { margin-top: 16px; }
+.home-feed .home-byline,
+.home-feed .home-topic {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+}
+.home-feed .home-byline {
+  color: #6e6b60;
+  font: 13px/1.6 system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+.home-feed time {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .035em;
+}
+.home-feed .home-topic::before { content: "·"; }
+.home-feed .topic-separator { color: #a7a093; }
+.home-feed .home-topic a,
+.home-feed .read-entry {
+  color: #38634f;
+  border: 0;
+}
+.home-feed .post-title {
+  margin: 7px 0 10px;
+  font: 600 clamp(21px, 2.1vw, 27px)/1.4 Georgia, "Songti SC", "Noto Serif CJK SC", serif;
+  text-align: left;
+}
+.home-feed .post-title-link { color: #252a26; }
+.home-feed .post-title-link::before { display: none; }
+.home-feed .post-body {
+  color: #504f48;
+  text-align: left;
+  font: 16px/1.8 system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+.home-feed .post-body p { margin: 0; }
+.home-feed .read-entry {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 4px;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.home-feed a:hover { color: #234935; text-decoration: underline; text-underline-offset: 4px; }
+.home-feed a:focus-visible { outline: 2px solid #38634f; outline-offset: 3px; }
+@media (max-width: 767px) {
+  #posts.home-feed .post-block { padding: 18px 18px 8px; }
+  #posts.home-feed > article + article .post-block { margin-top: 10px; }
+  .home-feed .post-body { font-size: 15px; }
+}

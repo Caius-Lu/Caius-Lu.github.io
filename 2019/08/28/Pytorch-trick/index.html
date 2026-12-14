@@ -57,7 +57,7 @@
 
 
 
-<link rel="stylesheet" href="/css/main.css?v=7.2.0">
+<link rel="stylesheet" href="/css/main.css?v=7.2.0-1">
 
 
 
@@ -272,7 +272,7 @@ color:#fff; position: absolute; top: 0; border: 0; right: 0;" aria-hidden="true"
 
     
 
-    <a href="/archives/" rel="section"><i class="menu-item-icon fa fa-fw fa-archive"></i> <br>分类</a>
+    <a href="/categories/" rel="section"><i class="menu-item-icon fa fa-fw fa-th"></i> <br>分类</a>
 
   </li>
         
@@ -315,11 +315,11 @@ color:#fff; position: absolute; top: 0; border: 0; right: 0;" aria-hidden="true"
     <span class="search-icon">
       <i class="fa fa-search"></i>
     </span>
-    <span class="popup-btn-close">
-      <i class="fa fa-times-circle"></i>
-    </span>
+    <button class="popup-btn-close" type="button" aria-label="关闭搜索">
+      <i class="fa fa-times-circle" aria-hidden="true"></i>
+    </button>
     <div class="local-search-input-wrapper">
-      <input autocomplete="off" placeholder="搜索..." spellcheck="false" type="text" id="local-search-input">
+      <input autocomplete="off" placeholder="搜索..." spellcheck="false" type="text" id="local-search-input" aria-label="搜索文章">
     </div>
   </div>
   <div id="local-search-result"></div>
@@ -677,7 +677,7 @@ color:#fff; position: absolute; top: 0; border: 0; right: 0;" aria-hidden="true"
       <div class="site-state-item site-state-categories">
         
           
-            <a href="/archives/">
+            <a href="/categories/">
           
         
         
@@ -1011,7 +1011,7 @@ color:#fff; position: absolute; top: 0; border: 0; right: 0;" aria-hidden="true"
 
 
 
-  <script src="/js/next-boot.js?v=7.2.0"></script>
+  <script src="/js/next-boot.js?v=7.2.0-1"></script>
 
   
 
@@ -1081,6 +1081,7 @@ color:#fff; position: absolute; top: 0; border: 0; right: 0;" aria-hidden="true"
 
     var onPopupClose = function (e) {
       $('.popup').hide();
+      $('.popup-trigger').focus();
       $('#local-search-input').val('');
       $('.search-result-list').remove();
       $('#no-result').remove();
@@ -1116,7 +1117,7 @@ color:#fff; position: absolute; top: 0; border: 0; right: 0;" aria-hidden="true"
 
       
 
-      $.ajax({
+      NexT.requestLocalSearch({
         url: path,
         dataType: isXml ? "xml" : "json",
         async: true,

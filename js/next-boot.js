@@ -79,3 +79,39 @@ $(document).ready(function() {
     .add(NexT.motion.middleWares.sidebar)
     .bootstrap();
 });
+
+// The exported search widget locks scrolling before the XML download.
+// Allow cancellation while loading, and keep the error state keyboard-closable.
+NexT.requestLocalSearch = function(options) {
+  var $loader = $('#search-loading-icon');
+  var $overlay = $loader.closest('.local-search-pop-overlay');
+  var $cancel = $('<button type="button">取消搜索</button>');
+  var request;
+  function close() {
+    $(document).off('.searchLoader');
+    if (request) request.abort();
+    $overlay.remove();
+    $('body').css('overflow', '');
+    $('.popup-trigger').focus();
+  }
+  $loader.append($cancel);
+  $cancel.on('click', close).focus();
+  $overlay.on('click', function(e) {
+    if (e.target === this) close();
+  });
+  $(document).on('keydown.searchLoader', function(e) {
+    if (e.key === 'Escape') close();
+    if (e.key === 'Tab') {
+      e.preventDefault();
+      $cancel.focus();
+    }
+  });
+  options.timeout = 15000;
+  request = $.ajax(options).done(function() {
+    $(document).off('.searchLoader');
+  }).fail(function(xhr, reason) {
+    if (reason === 'abort') return;
+    $loader.find('i').replaceWith('<p role="alert">搜索索引未能加载，请关闭后重试。</p>');
+    $cancel.text('关闭搜索').focus();
+  });
+};
